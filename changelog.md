@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.3 (2026-12-05)
+- Security: fixed a path traversal vulnerability where archive entries with ".." segments or rooted paths could be extracted outside the target directory. Such entries are now skipped and reported as extraction errors. Reported by Muxammadqodir Maxmudov (GitHub user mrxmaxmudov).
+
 ## 1.6.2 (2024-04-10)
 - Ensuring streams provided are at the beginning of the file, thanks to GitHub user fgimian.
 - Fixed an issues where SFX archives would not be correctly detected, thanks to GitHub user fgimian.

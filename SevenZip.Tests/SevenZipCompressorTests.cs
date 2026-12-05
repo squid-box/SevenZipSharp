@@ -33,6 +33,11 @@
         [Test]
         public void CompressDirectory_WithSfnPath()
         {
+            if (!Directory.Exists("TESTDA~1"))
+            {
+                Assert.Ignore("Short (8.3) file names are not available on this volume.");
+            }
+
             var compressor = new SevenZipCompressor
             {
                 ArchiveFormat = OutArchiveFormat.Zip,

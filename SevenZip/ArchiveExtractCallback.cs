@@ -253,11 +253,19 @@ namespace SevenZip
 
                         try
                         {
-                            fileName = Path.Combine(RemoveIllegalCharacters(_directory, true), RemoveIllegalCharacters(_directoryStructure ? entryName : Path.GetFileName(entryName)));
-                            
+                            var outputRoot = RemoveIllegalCharacters(_directory, true);
+                            fileName = Path.Combine(outputRoot, RemoveIllegalCharacters(_directoryStructure ? entryName : Path.GetFileName(entryName)));
+
                             if (string.IsNullOrEmpty(fileName))
                             {
                                 throw new SevenZipArchiveException("Some archive name is null or empty.");
+                            }
+
+                            fileName = Path.GetFullPath(fileName);
+
+                            if (!IsWithinDirectory(fileName, outputRoot))
+                            {
+                                throw new SevenZipArchiveException($"Archive entry \"{entryName}\" would be extracted outside the target directory and was skipped.");
                             }
                         }
                         catch (Exception e)
@@ -506,11 +514,29 @@ namespace SevenZip
         }
 
         /// <summary>
-        /// removes the invalid character in file path.
+        /// Checks that a fully qualified path lies inside the given directory, so archive entries
+        /// such as "..\file" or "\Windows\file" cannot escape the extraction directory.
         /// </summary>
-        /// <param name="str"></param>
-        /// <param name="isDirectory"></param>
-        /// <returns></returns>
+        /// <param name="fullPath">The full path of the file.</param>
+        /// <param name="directory">The directory path the file is expected to lie within.</param>
+        private static bool IsWithinDirectory(string fullPath, string directory)
+        {
+            var root = Path.GetFullPath(directory);
+
+            if (!root.EndsWith(Path.DirectorySeparatorChar.ToString(), StringComparison.Ordinal) && !root.EndsWith(Path.AltDirectorySeparatorChar.ToString(), StringComparison.Ordinal))
+            {
+                root += Path.DirectorySeparatorChar;
+            }
+
+            return fullPath.StartsWith(root, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Removes the invalid character in file path.
+        /// </summary>
+        /// <param name="str">The path to clean.</param>
+        /// <param name="isDirectory">Whether the path is a directory (otherwise it's treated as a file path).</param>
+        /// <returns>The path without illegal characters.</returns>
         private static string RemoveIllegalCharacters(string str, bool isDirectory = false)
         {
             var splitFileName = new List<string>(str.Split(Path.DirectorySeparatorChar));
