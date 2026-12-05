@@ -45,7 +45,9 @@
             Assert.AreEqual(1, filesFoundInvoked);
             Assert.AreEqual(numberOfTestDataFiles, fileCompressionStartedInvoked);
             Assert.AreEqual(numberOfTestDataFiles, fileCompressionFinishedInvoked);
-            Assert.AreEqual(numberOfTestDataFiles, compressingInvoked);
+            
+            // Compressing is a progress event, and small files might not move the progress enough for a full event per file.
+            Assert.That(compressingInvoked, Is.InRange(1, numberOfTestDataFiles));
             Assert.AreEqual(1, compressionFinishedInvoked);
 
             Assert.IsTrue(File.Exists(TemporaryFile));

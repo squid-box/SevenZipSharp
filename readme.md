@@ -11,6 +11,8 @@ As of 2024-04-10, I've decided to officially release the final version of this f
 
 The bugs that exist will remain, feel free to fork this repository (as I once did from tomap) if you want to fix something.
 
+**Update 2026-12-05:** Version 1.6.3 was released to fix a path traversal security vulnerability in extraction. It contains only this fix and does not mean the project is active again. All users should update to 1.6.3.
+
 -------------------------------------------------------------
 
 -------------------------------------------------------------
@@ -21,7 +23,7 @@ The bugs that exist will remain, feel free to fork this repository (as I once di
 
 | Squid-Box.SevenZipSharp                                                                                                          | Squid-Box.SevenZipSharp.Lite                                                                                                               |
 |----------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| [![NuGet Badge](https://buildstats.info/nuget/Squid-Box.SevenZipSharp)](https://www.nuget.org/packages/Squid-Box.SevenZipSharp/) | [![NuGet Badge](https://buildstats.info/nuget/Squid-Box.SevenZipSharp.Lite)](https://www.nuget.org/packages/Squid-Box.SevenZipSharp.Lite/) |
+| https://www.nuget.org/packages/Squid-Box.SevenZipSharp/| https://buildstats.info/nuget/Squid-Box.SevenZipSharp.Lite/|
 
 ## Changes from original project
 As required by the GNU GPL 3.0 license, here's a rough list of what has changed since the original CodePlex project, including changes made in tomap's fork.

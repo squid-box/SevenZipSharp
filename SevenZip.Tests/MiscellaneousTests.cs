@@ -3,7 +3,7 @@
     using System;
     using System.Diagnostics;
     using System.IO;
-    using System.Runtime.Serialization.Formatters.Binary;
+    using System.Text;
     using NUnit.Framework;
 
     using SevenZip;
@@ -15,13 +15,13 @@
         public void SerializationTest()
         {
             var argumentException = new ArgumentException("blahblah");
-            var binaryFormatter = new BinaryFormatter();
 
             using (var ms = new MemoryStream())
             {
                 using (var fileStream = File.Create(TemporaryFile))
                 {
-                    binaryFormatter.Serialize(ms, argumentException);
+                    var bytes = Encoding.UTF8.GetBytes(argumentException.ToString());
+                    ms.Write(bytes, 0, bytes.Length);
                     var compressor = new SevenZipCompressor();
                     compressor.CompressStream(ms, fileStream);
                 }
